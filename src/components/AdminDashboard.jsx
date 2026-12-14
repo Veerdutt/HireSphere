@@ -4,8 +4,8 @@ import {
   LayoutGrid, Building, ShieldCheck, LogOut, Globe
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { INITIAL_ADMIN_STUDENTS } from '../data/mockData';
 import { adminAddDrive, selectDrives, updateDriveStatus } from '../redux/slices/drivesSlice';
+import { selectStudents, toggleStudentVerification } from '../redux/slices/studentsSlice';
 
 import AdminOverview from './admin/AdminOverview';
 import AdminDrives from './admin/AdminDrives';
@@ -16,9 +16,9 @@ export default function AdminDashboard() {
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState('overview');
 
-  // Redux global state for campus drives & local students
+  // Redux global state for campus drives & verified students
   const drives = useSelector(selectDrives);
-  const [students, setStudents] = useState(INITIAL_ADMIN_STUDENTS);
+  const students = useSelector(selectStudents);
 
   const handleUpdateDriveStatus = (driveId, newStatus) => {
     dispatch(updateDriveStatus({ id: driveId, status: newStatus }));
@@ -29,15 +29,7 @@ export default function AdminDashboard() {
   };
 
   const handleToggleStudentVerification = (studentId) => {
-    setStudents((prev) =>
-      prev.map((s) => {
-        if (s.id === studentId) {
-          const nextStatus = s.status === 'Verified' ? 'Pending Review' : 'Verified';
-          return { ...s, status: nextStatus };
-        }
-        return s;
-      })
-    );
+    dispatch(toggleStudentVerification(studentId));
   };
 
   const navItems = [

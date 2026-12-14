@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import { fetchDrivesAndJobs } from './redux/slices/drivesSlice';
+import { fetchApplications } from './redux/slices/applicationsSlice';
+import { fetchCandidates } from './redux/slices/candidatesSlice';
+import { fetchStudents } from './redux/slices/studentsSlice';
 import Navbar from './components/Navbar.jsx';
 import Explore from './components/Explore.jsx';
 import Footer from './components/Footer.jsx';
@@ -98,6 +103,15 @@ function AppRoutes() {
 }
 
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchDrivesAndJobs());
+    dispatch(fetchApplications());
+    dispatch(fetchCandidates());
+    dispatch(fetchStudents());
+  }, [dispatch]);
+
   return (
     <Router>
       <AuthProvider>
