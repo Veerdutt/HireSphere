@@ -5,6 +5,8 @@ import {
   AlertCircle, ArrowRight, Check
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { validateEmail } from '../utils/validation';
+import { apiRequest } from '../services/api';
 
 export default function SignInModal() {
   const { isSignInOpen, closeSignIn, login, signInDefaultTab } = useAuth();
@@ -52,9 +54,9 @@ export default function SignInModal() {
       tagline: 'Student Dashboard • 8.5 CGPA (CSE)',
     },
     {
-      name: 'Pranit Kalra',
+      name: 'Pranav Verma',
       role: 'TPO',
-      email: 'pranit.kalra@globalrecruiting.com',
+      email: 'pranav.verma@globalrecruiting.com',
       avatarColor: 'bg-emerald-600',
       icon: Building,
       themeColor: 'border-emerald-100 bg-emerald-50/10 hover:bg-emerald-50/40 hover:border-emerald-300 text-emerald-600',
@@ -80,7 +82,7 @@ export default function SignInModal() {
     });
   };
 
-  const handleSignInSubmit = (e) => {
+  const handleSignInSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSuccessNotice('');
@@ -90,56 +92,66 @@ export default function SignInModal() {
       return;
     }
 
-    // Check registered accounts in localStorage
-    const registeredUsers = JSON.parse(localStorage.getItem('hiresphere_registered_users') || '[]');
-    const matchedUser = registeredUsers.find(
-      (u) => u.email.toLowerCase() === email.trim().toLowerCase()
-    );
+    const emailCheck = validateEmail(email);
+    if (!emailCheck.isValid) {
+      setError(emailCheck.error);
+      return;
+    }
 
-    if (matchedUser) {
-      if (matchedUser.password !== password) {
-        setError('Incorrect password. Please try again.');
+    try {
+      // Check registered accounts stored in JSON Server (/users)
+      const users = await apiRequest('/users');
+      const matchedUser = users.find(
+        (u) => !u.isDemo && u.email.toLowerCase() === email.trim().toLowerCase()
+      );
+
+      if (matchedUser) {
+        if (matchedUser.password !== password) {
+          setError('Incorrect password. Please try again.');
+          return;
+        }
+        login(matchedUser);
         return;
       }
-      login(matchedUser);
-      return;
+
+      // Check demo accounts
+      const matchedDemo = demoAccounts.find(
+        (d) => d.email.toLowerCase() === email.trim().toLowerCase()
+      );
+
+      if (matchedDemo) {
+        handleDemoLogin(matchedDemo);
+        return;
+      }
+
+      // Dynamic fallback login if custom email provided
+      const isRecruiter = email.toLowerCase().includes('recruiter') || email.toLowerCase().includes('hr') || email.toLowerCase().includes('company');
+      const isAdmin = email.toLowerCase().includes('admin') || email.toLowerCase().includes('tpo') || email.toLowerCase().includes('officer');
+      const name = email.split('@')[0];
+      const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
+
+      let resolvedRole = 'Student';
+      let resolvedAvatar = 'bg-blue-600';
+      if (isAdmin) {
+        resolvedRole = 'Admin';
+        resolvedAvatar = 'bg-purple-600';
+      } else if (isRecruiter) {
+        resolvedRole = 'TPO';
+        resolvedAvatar = 'bg-emerald-600';
+      }
+
+      login({
+        name: formattedName,
+        role: resolvedRole,
+        email: email.trim(),
+        avatarColor: resolvedAvatar,
+      });
+    } catch {
+      setError('Unable to connect to JSON Server. Start it with "npm run server" and try again.');
     }
-
-    // Check demo accounts
-    const matchedDemo = demoAccounts.find(
-      (d) => d.email.toLowerCase() === email.trim().toLowerCase()
-    );
-
-    if (matchedDemo) {
-      handleDemoLogin(matchedDemo);
-      return;
-    }
-
-    // Dynamic fallback login if custom email provided
-    const isRecruiter = email.toLowerCase().includes('recruiter') || email.toLowerCase().includes('hr') || email.toLowerCase().includes('company');
-    const isAdmin = email.toLowerCase().includes('admin') || email.toLowerCase().includes('tpo') || email.toLowerCase().includes('officer');
-    const name = email.split('@')[0];
-    const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
-
-    let resolvedRole = 'Student';
-    let resolvedAvatar = 'bg-blue-600';
-    if (isAdmin) {
-      resolvedRole = 'Admin';
-      resolvedAvatar = 'bg-purple-600';
-    } else if (isRecruiter) {
-      resolvedRole = 'TPO';
-      resolvedAvatar = 'bg-emerald-600';
-    }
-
-    login({
-      name: formattedName,
-      role: resolvedRole,
-      email: email.trim(),
-      avatarColor: resolvedAvatar,
-    });
   };
 
-  const handleSignUpSubmit = (e) => {
+  const handleSignUpSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSuccessNotice('');
@@ -149,8 +161,9 @@ export default function SignInModal() {
       return;
     }
 
-    if (!signUpEmail.includes('@') || !signUpEmail.includes('.')) {
-      setError('Please provide a valid email address');
+    const emailCheck = validateEmail(signUpEmail);
+    if (!emailCheck.isValid) {
+      setError(emailCheck.error);
       return;
     }
 
@@ -161,17 +174,6 @@ export default function SignInModal() {
 
     if (signUpPassword !== signUpConfirmPassword) {
       setError('Passwords do not match. Please re-enter.');
-      return;
-    }
-
-    // Register user profile
-    const registeredUsers = JSON.parse(localStorage.getItem('hiresphere_registered_users') || '[]');
-    const alreadyExists = registeredUsers.some(
-      (u) => u.email.toLowerCase() === signUpEmail.trim().toLowerCase()
-    );
-
-    if (alreadyExists) {
-      setError('An account with this email address already exists. Please Sign In.');
       return;
     }
 
@@ -193,11 +195,27 @@ export default function SignInModal() {
       createdAt: new Date().toISOString(),
     };
 
-    registeredUsers.push(newUserProfile);
-    localStorage.setItem('hiresphere_registered_users', JSON.stringify(registeredUsers));
+    try {
+      const existingUsers = await apiRequest('/users');
+      const alreadyExists = existingUsers.some(
+        (u) => u.email.toLowerCase() === signUpEmail.trim().toLowerCase()
+      );
 
-    // Auto-login newly registered user
-    login(newUserProfile);
+      if (alreadyExists) {
+        setError('An account with this email address already exists. Please Sign In.');
+        return;
+      }
+
+      const createdUser = await apiRequest('/users', {
+        method: 'POST',
+        body: JSON.stringify(newUserProfile),
+      });
+
+      // Auto-login newly registered user
+      login(createdUser);
+    } catch {
+      setError('Unable to save registration to JSON Server. Start it with "npm run server" and try again.');
+    }
   };
 
   return (
@@ -480,7 +498,7 @@ export default function SignInModal() {
                     signUpRole === 'Student'
                       ? 'e.g. Arjun Mehta'
                       : signUpRole === 'TPO'
-                        ? 'e.g. Pranit Kalra'
+                        ? 'e.g. Pranav Verma'
                         : 'e.g. Dr. Arvind Mehta'
                   }
                   className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-800 text-xs font-medium"
