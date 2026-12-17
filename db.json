@@ -169,6 +169,25 @@
       "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5",
       "description": "Campus placement drive scheduled by TCS for the SDE position. Package: ₹8 LPA.",
       "id": "Zy4pXuk6vZ0"
+    },
+    {
+      "sourceDriveId": "-Ihop8l",
+      "role": "Cisco",
+      "company": "Amazon Web Services",
+      "location": "Bangalore / Hybrid",
+      "salary": "₹24 - 32 LPA",
+      "deadline": "Sep 15, 2026",
+      "category": "Software",
+      "tags": [
+        "Campus Drive",
+        "Approved"
+      ],
+      "type": "Full-time",
+      "logoLetter": "A",
+      "logoBg": "bg-emerald-50 text-emerald-600",
+      "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5",
+      "description": "Campus placement drive scheduled by Amazon Web Services for the Cisco position. Package: ₹24 - 32 LPA.",
+      "id": "mCoYCI9"
     }
   ],
   "applications": [
@@ -229,6 +248,18 @@
       "logoLetter": "T",
       "logoBg": "bg-purple-50 text-purple-600",
       "id": "5fMFLrvdBSY"
+    },
+    {
+      "appliedJobId": "mCoYCI9",
+      "company": "Amazon Web Services",
+      "role": "Cisco",
+      "appliedDate": "Dec 17, 2026",
+      "status": "Applied",
+      "nextStep": "Application Screening",
+      "salary": "₹24 - 32 LPA",
+      "logoLetter": "A",
+      "logoBg": "bg-emerald-50 text-emerald-600",
+      "id": "cqFBGaf"
     }
   ],
   "candidates": [
@@ -335,6 +366,22 @@
         "Direct Drive"
       ],
       "id": "BiH_WMv3UdY"
+    },
+    {
+      "name": "Arjun Mehta",
+      "email": "arjun.student@hiresphere.edu",
+      "college": "Chitkara University",
+      "branch": "CSE",
+      "cgpa": 8.5,
+      "role": "Cisco",
+      "status": "Applied",
+      "appliedDate": "Dec 17, 2026",
+      "matchScore": 90,
+      "skills": [
+        "Campus Drive",
+        "Approved"
+      ],
+      "id": "Xgv1AZu"
     }
   ],
   "drives": [
@@ -381,6 +428,17 @@
       "ctc": "₹8 LPA",
       "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5",
       "id": "Q6bLw87JyLg"
+    },
+    {
+      "company": "Amazon Web Services",
+      "role": "Cisco",
+      "date": "Sep 15, 2026",
+      "registered": 0,
+      "status": "Approved",
+      "location": "Bangalore / Hybrid",
+      "ctc": "₹24 - 32 LPA",
+      "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5",
+      "id": "-Ihop8l"
     }
   ],
   "students": [

@@ -1,4 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const RENDER_API_URL = 'https://hiresphere-ebb9.onrender.com';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : RENDER_API_URL);
 
 /**
  * Send an HTTP request to the JSON Server API and return parsed JSON.
