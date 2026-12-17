@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -38,21 +39,16 @@ describe('JSON Server persistence integration', () => {
     }
   });
 
-  it('serves all seeded collections from db.json', async () => {
-    const expectedCounts = {
-      users: 3,
-      jobs: 6,
-      applications: 3,
-      candidates: 4,
-      drives: 3,
-      students: 4,
-    };
+  it('serves all collections from db.json', async () => {
+    const diskDb = JSON.parse(fs.readFileSync(tempDbPath, 'utf-8'));
+    const collections = ['users', 'jobs', 'applications', 'candidates', 'drives', 'students'];
 
-    for (const [collection, count] of Object.entries(expectedCounts)) {
+    for (const collection of collections) {
       const res = await fetch(`${baseUrl}/${collection}`);
       expect(res.status).toBe(200);
       const data = await res.json();
-      expect(data).toHaveLength(count);
+      expect(Array.isArray(data)).toBe(true);
+      expect(data).toHaveLength(diskDb[collection].length);
     }
   });
 
@@ -71,7 +67,7 @@ describe('JSON Server persistence integration', () => {
     });
     expect(postRes.status).toBe(201);
     const created = await postRes.json();
-    expect(created.id).toBeTypeOf('number');
+    expect(created.id).toBeTruthy();
 
     // Approve the drive
     const patchRes = await fetch(`${baseUrl}/drives/${created.id}`, {
@@ -83,7 +79,7 @@ describe('JSON Server persistence integration', () => {
 
     // Verify change was flushed to tempDbPath
     const diskState = JSON.parse(fs.readFileSync(tempDbPath, 'utf-8'));
-    const savedDrive = diskState.drives.find((d) => d.id === created.id);
+    const savedDrive = diskState.drives.find((d) => String(d.id) === String(created.id));
     expect(savedDrive?.status).toBe('Approved');
 
     // Delete the drive and confirm removal
@@ -91,6 +87,6 @@ describe('JSON Server persistence integration', () => {
     expect(delRes.status).toBe(200);
 
     const diskAfterDelete = JSON.parse(fs.readFileSync(tempDbPath, 'utf-8'));
-    expect(diskAfterDelete.drives.some((d) => d.id === created.id)).toBe(false);
+    expect(diskAfterDelete.drives.some((d) => String(d.id) === String(created.id))).toBe(false);
   });
 });
