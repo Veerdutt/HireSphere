@@ -114,7 +114,7 @@ export default function StudentJobs({ jobs, appliedJobIds, onApplySuccess }) {
             onApplySuccess(job);
             setSelectedJob(null);
           }}
-        />  
+        />
       )}
     </div>
   );

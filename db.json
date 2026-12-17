@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Arjun Mehta",
       "role": "Student",
       "email": "arjun.student@hiresphere.edu",
@@ -14,7 +14,7 @@
       "isDemo": true
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Pranav Verma",
       "role": "TPO",
       "email": "pranav.verma@globalrecruiting.com",
@@ -25,7 +25,7 @@
       "isDemo": true
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Dr. Arvind Mehta",
       "role": "Admin",
       "email": "arvind.mehta@hiresphere.edu",
@@ -38,7 +38,7 @@
   ],
   "jobs": [
     {
-      "id": 1,
+      "id": "1",
       "role": "Software Development Engineer (SDE I)",
       "company": "Google India",
       "location": "Bangalore / Hyderabad",
@@ -57,7 +57,7 @@
       "description": "Build large-scale distributed applications and high-performance cloud microservices."
     },
     {
-      "id": 2,
+      "id": "2",
       "role": "Product Management Intern",
       "company": "Stripe India",
       "location": "Remote / Bangalore",
@@ -76,7 +76,7 @@
       "description": "Work with cross-functional engineering and design teams to craft developer-first payment experiences."
     },
     {
-      "id": 3,
+      "id": "3",
       "role": "Data Scientist",
       "company": "Microsoft",
       "location": "Noida",
@@ -95,7 +95,7 @@
       "description": "Develop predictive ML models and deep learning pipelines on Azure AI infrastructure."
     },
     {
-      "id": 4,
+      "id": "4",
       "role": "UX / UI Product Designer",
       "company": "Razorpay",
       "location": "Bangalore",
@@ -114,7 +114,7 @@
       "description": "Design intuitive fintech dashboards, checkout interfaces, and seamless banking workflows."
     },
     {
-      "id": 5,
+      "id": "5",
       "role": "Cloud Operations Engineer",
       "company": "Amazon Web Services (AWS)",
       "location": "Hyderabad",
@@ -133,7 +133,7 @@
       "description": "Maintain 99.999% cloud uptime, automate Kubernetes clusters, and troubleshoot production environments."
     },
     {
-      "id": 6,
+      "id": "6",
       "role": "Quantitative Finance Intern",
       "company": "Goldman Sachs",
       "location": "Bangalore",
@@ -150,11 +150,30 @@
       "logoBg": "bg-purple-50 text-purple-600",
       "eligibility": "B.Tech CSE/ECE/Maths, CGPA ≥ 8.5",
       "description": "Build algorithmic trading strategies and mathematical risk pricing models."
+    },
+    {
+      "sourceDriveId": "Q6bLw87JyLg",
+      "role": "SDE",
+      "company": "TCS",
+      "location": "On-Campus",
+      "salary": "₹8 LPA",
+      "deadline": "Sep 10, 2026",
+      "category": "Software",
+      "tags": [
+        "On-Campus",
+        "Direct Drive"
+      ],
+      "type": "Full-time",
+      "logoLetter": "T",
+      "logoBg": "bg-purple-50 text-purple-600",
+      "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5",
+      "description": "Campus placement drive scheduled by TCS for the SDE position. Package: ₹8 LPA.",
+      "id": "Zy4pXuk6vZ0"
     }
   ],
   "applications": [
     {
-      "id": 1,
+      "id": "1",
       "appliedJobId": 1,
       "company": "Adobe",
       "role": "Software Development Engineer",
@@ -166,7 +185,7 @@
       "logoBg": "bg-red-50 text-red-600"
     },
     {
-      "id": 2,
+      "id": "2",
       "company": "Atlassian",
       "role": "Frontend Developer",
       "appliedDate": "Aug 04, 2026",
@@ -177,7 +196,7 @@
       "logoBg": "bg-blue-50 text-blue-600"
     },
     {
-      "id": 3,
+      "id": "3",
       "company": "Uber",
       "role": "Backend Engineer",
       "appliedDate": "Jul 28, 2026",
@@ -186,18 +205,42 @@
       "salary": "₹34 LPA",
       "logoLetter": "U",
       "logoBg": "bg-slate-900 text-white"
+    },
+    {
+      "appliedJobId": "1",
+      "company": "Google India",
+      "role": "Software Development Engineer (SDE I)",
+      "appliedDate": "Dec 17, 2026",
+      "status": "Applied",
+      "nextStep": "Application Screening",
+      "salary": "₹32 - 45 LPA",
+      "logoLetter": "G",
+      "logoBg": "bg-blue-50 text-blue-600",
+      "id": "Vk6bfOSPulo"
+    },
+    {
+      "appliedJobId": "Zy4pXuk6vZ0",
+      "company": "TCS",
+      "role": "SDE",
+      "appliedDate": "Dec 17, 2026",
+      "status": "Applied",
+      "nextStep": "Application Screening",
+      "salary": "₹8 LPA",
+      "logoLetter": "T",
+      "logoBg": "bg-purple-50 text-purple-600",
+      "id": "5fMFLrvdBSY"
     }
   ],
   "candidates": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Arjun Mehta",
       "email": "arjun.student@hiresphere.edu",
       "college": "Chitkara University",
       "branch": "CSE",
       "cgpa": 8.5,
       "role": "Software Development Engineer (SDE I)",
-      "status": "Shortlisted",
+      "status": "Interviewing",
       "appliedDate": "Aug 12, 2026",
       "matchScore": 94,
       "skills": [
@@ -208,7 +251,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Priya Sharma",
       "email": "priya.s@hiresphere.edu",
       "college": "Chitkara University",
@@ -226,14 +269,14 @@
       ]
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Rohan Verma",
       "email": "rohan.v@hiresphere.edu",
       "college": "Chitkara University",
       "branch": "IT",
       "cgpa": 7.9,
       "role": "Cloud Operations Engineer",
-      "status": "Applied",
+      "status": "Interviewing",
       "appliedDate": "Aug 14, 2026",
       "matchScore": 82,
       "skills": [
@@ -244,7 +287,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Ananya Gupta",
       "email": "ananya.g@hiresphere.edu",
       "college": "Chitkara University",
@@ -259,11 +302,44 @@
         "Product Analytics",
         "Figma"
       ]
+    },
+    {
+      "name": "Arjun Mehta",
+      "email": "arjun.student@hiresphere.edu",
+      "college": "Chitkara University",
+      "branch": "CSE",
+      "cgpa": 8.5,
+      "role": "Software Development Engineer (SDE I)",
+      "status": "Rejected",
+      "appliedDate": "Dec 17, 2026",
+      "matchScore": 90,
+      "skills": [
+        "React",
+        "Node.js",
+        "System Design"
+      ],
+      "id": "W3CfGcUSZaw"
+    },
+    {
+      "name": "Arjun Mehta",
+      "email": "arjun.student@hiresphere.edu",
+      "college": "Chitkara University",
+      "branch": "CSE",
+      "cgpa": 8.5,
+      "role": "SDE",
+      "status": "Shortlisted",
+      "appliedDate": "Dec 17, 2026",
+      "matchScore": 90,
+      "skills": [
+        "On-Campus",
+        "Direct Drive"
+      ],
+      "id": "BiH_WMv3UdY"
     }
   ],
   "drives": [
     {
-      "id": 1,
+      "id": "1",
       "company": "Amazon",
       "role": "SDE-1",
       "date": "Aug 22, 2026",
@@ -274,7 +350,7 @@
       "eligibility": "B.Tech CSE/IT, CGPA ≥ 8.0"
     },
     {
-      "id": 2,
+      "id": "2",
       "company": "Adobe",
       "role": "Product Engineer",
       "date": "Aug 28, 2026",
@@ -285,7 +361,7 @@
       "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5"
     },
     {
-      "id": 3,
+      "id": "3",
       "company": "Salesforce",
       "role": "Member of Tech Staff",
       "date": "Sep 05, 2026",
@@ -294,11 +370,22 @@
       "location": "Hyderabad",
       "ctc": "₹36 LPA",
       "eligibility": "B.Tech CSE/ECE, CGPA ≥ 8.0"
+    },
+    {
+      "company": "TCS",
+      "role": "SDE",
+      "date": "Sep 10, 2026",
+      "registered": 0,
+      "status": "Approved",
+      "location": "On-Campus",
+      "ctc": "₹8 LPA",
+      "eligibility": "B.Tech CSE/IT, CGPA ≥ 7.5",
+      "id": "Q6bLw87JyLg"
     }
   ],
   "students": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Arjun Mehta",
       "rollNo": "2024CSE109",
       "branch": "CSE",
@@ -308,7 +395,7 @@
       "offers": 1
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Priya Sharma",
       "rollNo": "2024CSE112",
       "branch": "CSE",
@@ -318,7 +405,7 @@
       "offers": 2
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Rohan Verma",
       "rollNo": "2024IT045",
       "branch": "IT",
@@ -328,7 +415,7 @@
       "offers": 0
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Vikram Singh",
       "rollNo": "2024ECE088",
       "branch": "ECE",
@@ -337,5 +424,6 @@
       "status": "Pending Review",
       "offers": 0
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

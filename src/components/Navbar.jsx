@@ -66,9 +66,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-4 z-50 max-w-7xl mx-auto px-4 md:px-6 w-full text-left">
       <div className="bg-white/80 backdrop-blur-md border border-slate-200/50 rounded-2xl px-6 h-16 md:h-18 flex items-center justify-between shadow-lg shadow-slate-100/40">
-        
+
         {/* Logo Branding */}
-        <Link 
+        <Link
           to="/"
           className="flex items-center gap-2.5 cursor-pointer text-left focus:outline-none group"
         >
@@ -93,10 +93,9 @@ export default function Navbar() {
                   key={link.label}
                   to={link.target}
                   className={({ isActive }) =>
-                    `text-xs font-semibold transition-colors cursor-pointer ${
-                      isActive
-                        ? 'text-[#5551ff] font-bold'
-                        : 'text-slate-500 hover:text-[#5551ff]'
+                    `text-xs font-semibold transition-colors cursor-pointer ${isActive
+                      ? 'text-[#5551ff] font-bold'
+                      : 'text-slate-500 hover:text-[#5551ff]'
                     }`
                   }
                 >
@@ -132,11 +131,10 @@ export default function Navbar() {
                 </div>
                 <div className="hidden sm:flex flex-col text-left leading-tight">
                   <span className="text-xs font-bold text-slate-800">{user.name}</span>
-                  <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md mt-0.5 max-w-max leading-none ${
-                    user.role === 'Student' ? 'text-blue-600 bg-blue-50/80' : 
-                    user.role === 'TPO' ? 'text-emerald-600 bg-emerald-50/80' : 
-                    'text-purple-600 bg-purple-50/80'
-                  }`}>
+                  <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md mt-0.5 max-w-max leading-none ${user.role === 'Student' ? 'text-blue-600 bg-blue-50/80' :
+                    user.role === 'TPO' ? 'text-emerald-600 bg-emerald-50/80' :
+                      'text-purple-600 bg-purple-50/80'
+                    }`}>
                     {user.role}
                   </span>
                 </div>
@@ -162,7 +160,7 @@ export default function Navbar() {
                       <LayoutDashboard size={16} />
                       View Dashboard
                     </Link>
-                    
+
                     <div className="border-t border-slate-50 my-1"></div>
 
                     <button

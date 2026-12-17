@@ -70,8 +70,8 @@ export default function JobApplicationModal({ job, onClose, onSubmitSuccess }) {
                     type="button"
                     onClick={() => setResumeType('institutional')}
                     className={`px-2 py-0.5 rounded font-semibold transition ${resumeType === 'institutional'
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'text-slate-500 hover:text-slate-800'
                       }`}
                   >
                     Institutional Master
@@ -80,8 +80,8 @@ export default function JobApplicationModal({ job, onClose, onSubmitSuccess }) {
                     type="button"
                     onClick={() => setResumeType('custom')}
                     className={`px-2 py-0.5 rounded font-semibold transition ${resumeType === 'custom'
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'text-slate-500 hover:text-slate-800'
                       }`}
                   >
                     Upload Custom

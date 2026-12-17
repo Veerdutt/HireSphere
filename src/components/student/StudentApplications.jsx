@@ -8,7 +8,7 @@ export default function StudentApplications({ applications }) {
 
   const filteredApps = applications.filter((app) => {
     const matchesSearch = app.company.toLowerCase().includes(search.toLowerCase()) ||
-                          app.role.toLowerCase().includes(search.toLowerCase());
+      app.role.toLowerCase().includes(search.toLowerCase());
     const matchesFilter = filter === 'All' || app.status.toLowerCase() === filter.toLowerCase();
     return matchesSearch && matchesFilter;
   });
@@ -27,11 +27,10 @@ export default function StudentApplications({ applications }) {
             <button
               key={tab}
               onClick={() => setFilter(tab)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${
-                filter === tab
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${filter === tab
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
             >
               {tab}
             </button>

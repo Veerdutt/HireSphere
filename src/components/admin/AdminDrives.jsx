@@ -15,7 +15,7 @@ export default function AdminDrives({ drives, onUpdateDriveStatus, onAddNewDrive
 
   const filteredDrives = drives.filter((d) => {
     const matchesSearch = d.company.toLowerCase().includes(search.toLowerCase()) ||
-                          d.role.toLowerCase().includes(search.toLowerCase());
+      d.role.toLowerCase().includes(search.toLowerCase());
     const matchesFilter = filter === 'All' || d.status.toLowerCase() === filter.toLowerCase();
     return matchesSearch && matchesFilter;
   });
@@ -55,11 +55,10 @@ export default function AdminDrives({ drives, onUpdateDriveStatus, onAddNewDrive
               <button
                 key={tab}
                 onClick={() => setFilter(tab)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${
-                  filter === tab
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${filter === tab
+                  ? 'bg-purple-600 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
               >
                 {tab}
               </button>

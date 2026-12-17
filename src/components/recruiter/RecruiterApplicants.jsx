@@ -8,8 +8,8 @@ export default function RecruiterApplicants({ candidates, onUpdateStatus }) {
 
   const filteredCandidates = candidates.filter((c) => {
     const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase()) ||
-                          c.role.toLowerCase().includes(search.toLowerCase()) ||
-                          c.branch.toLowerCase().includes(search.toLowerCase());
+      c.role.toLowerCase().includes(search.toLowerCase()) ||
+      c.branch.toLowerCase().includes(search.toLowerCase());
     const matchesFilter = filter === 'All' || c.status.toLowerCase() === filter.toLowerCase();
     return matchesSearch && matchesFilter;
   });
@@ -28,11 +28,10 @@ export default function RecruiterApplicants({ candidates, onUpdateStatus }) {
             <button
               key={tab}
               onClick={() => setFilter(tab)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${
-                filter === tab
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${filter === tab
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
             >
               {tab}
             </button>

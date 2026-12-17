@@ -8,8 +8,8 @@ export default function AdminStudents({ students, onToggleVerification }) {
 
   const filteredStudents = students.filter((s) => {
     const matchesSearch = s.name.toLowerCase().includes(search.toLowerCase()) ||
-                          s.rollNo.toLowerCase().includes(search.toLowerCase()) ||
-                          s.branch.toLowerCase().includes(search.toLowerCase());
+      s.rollNo.toLowerCase().includes(search.toLowerCase()) ||
+      s.branch.toLowerCase().includes(search.toLowerCase());
     const matchesFilter = filter === 'All' || s.status.toLowerCase() === filter.toLowerCase();
     return matchesSearch && matchesFilter;
   });
@@ -28,11 +28,10 @@ export default function AdminStudents({ students, onToggleVerification }) {
             <button
               key={tab}
               onClick={() => setFilter(tab)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${
-                filter === tab
-                  ? 'bg-purple-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${filter === tab
+                ? 'bg-purple-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
             >
               {tab}
             </button>
@@ -95,11 +94,10 @@ export default function AdminStudents({ students, onToggleVerification }) {
                   <td className="py-3.5 px-4 text-right">
                     <button
                       onClick={() => onToggleVerification(student.id)}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition border ${
-                        student.status === 'Verified'
-                          ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
-                          : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                      }`}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition border ${student.status === 'Verified'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                        }`}
                     >
                       {student.status === 'Verified' ? 'Revoke' : 'Verify'}
                     </button>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
@@ -7,10 +7,11 @@ import { fetchApplications } from './redux/slices/applicationsSlice';
 import { fetchCandidates } from './redux/slices/candidatesSlice';
 import { fetchStudents } from './redux/slices/studentsSlice';
 import Navbar from './components/Navbar.jsx';
-import Explore from './components/Explore.jsx';
 import Footer from './components/Footer.jsx';
 import SignInModal from './components/SignInModal.jsx';
-import DashboardView from './components/DashboardView.jsx';
+
+const Explore = lazy(() => import('./components/Explore.jsx'));
+const DashboardView = lazy(() => import('./components/DashboardView.jsx'));
 
 // Homepage Sections
 import Hero from './components/homepage/Hero';
@@ -73,30 +74,40 @@ function PublicLayout({ children }) {
   );
 }
 
+function PageLoader() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="w-8 h-8 border-4 border-blue-600/20 border-t-blue-600 rounded-full animate-spin" />
+    </div>
+  );
+}
+
 function AppRoutes() {
   return (
     <>
       <ScrollToTop />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <PublicLayout>
-              <Home />
-            </PublicLayout>
-          }
-        />
-        <Route
-          path="/explore"
-          element={
-            <PublicLayout>
-              <Explore />
-            </PublicLayout>
-          }
-        />
-        <Route path="/dashboard" element={<ProtectedDashboard />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <PublicLayout>
+                <Home />
+              </PublicLayout>
+            }
+          />
+          <Route
+            path="/explore"
+            element={
+              <PublicLayout>
+                <Explore />
+              </PublicLayout>
+            }
+          />
+          <Route path="/dashboard" element={<ProtectedDashboard />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
       <SignInModal />
     </>
   );
